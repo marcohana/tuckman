@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stade de l'équipe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, reassuring: a team check-up taken on a phone
+   IDEA a development track: the team is a marker moving along Forming → Performing
+   PICTURE four columns rising like steps, each filled to its score, the current stage marked
+   COLOUR royal blue dominant, sun for the current stage, coral/mint for stages, marine ink
+   TYPE Outfit for titles and figures + Inter for text
+   LAYOUT one calm column (max 820px); questions as rows with five pills; results: track, stage card, table */
+:root{color-scheme:light dark;--bg:light-dark(#F4F6FD,#0B1B3F);--card:light-dark(#FFFFFF,#13285A);--ink:light-dark(#0B1B3F,#EEF2FF);--soft:light-dark(#4A5878,#B9C4E2);--line:light-dark(#D6DEF5,#24407F);--blue:#2B59C3;--blueL:light-dark(#EEF2FF,#1B3570);--sun:#FFC23D;--coral:#FF6B57;--mint:#18C29C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+.top{background:var(--blue);color:#fff;padding:28px max(5vw,16px) 64px}
+.top>div{max-width:820px;margin:0 auto}
+.top h1{font:800 clamp(28px,5vw,42px)/1.05 Outfit,Arial,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.top p{margin:0;color:#DCE5FF}
+.wrap{max-width:820px;margin:-40px auto 0;padding:0 max(4vw,16px) 48px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,32px);box-shadow:0 6px 24px rgba(30,63,140,.12)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;background:var(--card);padding:10px 0;z-index:3;border-bottom:1px solid var(--line)}
+.cnt{font:800 22px Outfit,sans-serif}.cnt small{font:500 14px Inter,sans-serif;color:var(--soft)}
+.meter{flex:1;max-width:280px;height:10px;border-radius:5px;background:var(--line)}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--blue);transition:width .2s}
+.hint{color:var(--soft);font-size:15px;margin:14px 0 4px}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.q p{margin:0 0 10px}
+.q p b{font:800 16px Outfit,sans-serif;color:var(--blue);margin-right:6px}
+:root[data-theme=dark] .q p b{color:#8FB0FF}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.opts button:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap;align-items:center}
+.btn{min-height:48px;padding:0 22px;border-radius:24px;border:0;font:700 16px Outfit,sans-serif;cursor:pointer}
+.btn.pri{background:var(--blue);color:#fff}.btn.pri:disabled{background:var(--line);color:var(--soft);cursor:default}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.msg{font-size:14px;color:var(--soft)}
+h2{font:700 clamp(22px,3.6vw,28px)/1.15 Outfit,Arial,sans-serif;margin:0 0 6px}
+.step{font:600 14px Inter,sans-serif;color:var(--blue);margin:0 0 4px}
+:root[data-theme=dark] .step{color:#8FB0FF}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin:20px 0 8px}
+.col{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.col .val{font:800 22px Outfit,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.col .tube{height:170px;border-radius:14px;background:var(--blueL);display:flex;align-items:flex-end;overflow:hidden}
+.col .tube i{display:block;width:100%;border-radius:14px 14px 0 0;background:var(--c)}
+.col .nm{font:700 15px Outfit,sans-serif;text-align:center}
+.col .fr{font-size:13px;color:var(--soft);text-align:center;margin-top:-6px}
+.col.cur .tube{outline:3px solid var(--ink);outline-offset:3px}
+.col.cur .nm::after{content:" ◀";color:var(--blue)}
+.col.na .tube{background:repeating-linear-gradient(135deg,var(--blueL) 0 8px,transparent 8px 16px)}
+.col.na .val{color:var(--soft);font-size:15px;font-weight:600}
+.axis{font-size:13px;color:var(--soft);margin:0 0 20px}
+.stage{border-radius:18px;padding:20px;background:var(--blueL);margin-bottom:16px}
+.stage h3{font:800 28px/1.1 Outfit,sans-serif;margin:4px 0 10px}
+.stage p{margin:0 0 10px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px;color:#0B1B3F;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:6px}
+.box{background:var(--card);border-radius:14px;padding:12px 14px}
+.box b{display:block;font:700 15px Outfit,sans-serif;margin-bottom:4px}
+.extra{border-left:4px solid var(--sun);padding:6px 0 6px 12px;margin:0 0 16px}
+.tw{overflow-x:auto}
+.rec{width:100%;border-collapse:collapse;font-size:14px}
+.rec th{text-align:left;font:600 13px Inter,sans-serif;color:var(--soft);padding:8px;border-bottom:2px solid var(--line)}
+.rec td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.rec tr.me td{background:var(--blueL)}
+.rec .num{text-align:right;font:800 18px Outfit,sans-serif;white-space:nowrap}
+.note{font-size:14px;color:var(--soft);margin:16px 0 0}
+@media(max-width:600px){.rec thead{display:none}.rec tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.rec td{border:0;padding:3px 8px}.rec td.num{text-align:left}.track{gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}.col.na{display:none}.col .tube{height:130px}.col .nm{font-size:12px}.col .fr{font-size:11px}.col .val{font-size:18px}.col.cur .nm::after{content:""}.opts button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>À quel stade en est votre équipe ?</h1>
+<p>Pensez à une équipe dont vous faites actuellement partie, au travail, dans vos études ou dans une association. Pour chaque affirmation, indiquez à quelle fréquence votre équipe se comporte ainsi.</p></div></header>
+<main class="wrap"><section class="card" id="app" aria-live="polite"></section></main>
+<script>
+{
+const Q=["Nous essayons d'avoir des procédures ou des règles établies pour que tout se déroule dans l'ordre et sans accroc (limiter les interruptions, permettre à chacun de s'exprimer…).",
+"Nous nous attaquons rapidement à la tâche, sans passer trop de temps à planifier.",
+"Nous avons le sentiment d'être tous dans le même bateau et nous partageons la responsabilité des succès comme des échecs.",
+"Nous avons des procédures rigoureuses pour nous mettre d'accord sur nos objectifs et planifier la réalisation de nos tâches.",
+"Les membres de l'équipe ont peur de demander de l'aide aux autres, ou n'aiment pas le faire.",
+"Nous prenons les objectifs de l'équipe au pied de la lettre et supposons que tout le monde les comprend de la même façon.",
+"Le leader de l'équipe essaie de maintenir l'ordre et contribue à la tâche en cours.",
+"Nous n'avons pas de procédures fixes : nous les inventons au fur et à mesure du projet.",
+"Nous produisons beaucoup d'idées, mais nous en utilisons peu, parce que nous ne les écoutons pas et les rejetons sans les avoir vraiment comprises.",
+"Les membres de l'équipe ne se font pas entièrement confiance et surveillent de près ceux qui travaillent sur une tâche précise.",
+"Le leader veille à ce que nous suivions les procédures, sans nous disputer, sans nous interrompre et en restant dans le sujet.",
+"Nous aimons travailler ensemble ; nous passons des moments agréables et productifs.",
+"Nous nous sommes mutuellement acceptés comme membres de l'équipe.",
+"Le leader de l'équipe est démocratique et collaboratif.",
+"Nous essayons de définir l'objectif et les tâches à accomplir.",
+"Beaucoup de membres ont leurs propres idées sur la manière de procéder, et les intérêts personnels sont omniprésents.",
+"Nous acceptons pleinement les forces et les faiblesses de chacun.",
+"Nous attribuons des rôles précis aux membres (leader, animateur, gardien du temps, secrétaire…).",
+"Nous essayons de préserver l'harmonie en évitant les conflits.",
+"Les tâches sont très différentes de ce que nous avions imaginé et semblent très difficiles à réaliser.",
+"Il y a beaucoup de discussions abstraites sur les concepts et les enjeux, ce qui impatiente certains membres.",
+"Nous sommes capables de surmonter les problèmes de l'équipe.",
+"Nous nous disputons beaucoup, alors que nous sommes d'accord sur l'essentiel.",
+"L'équipe est souvent tentée de dépasser le périmètre initial du projet.",
+"Nous exprimons nos critiques de manière constructive.",
+"Nous sommes très attachés à l'équipe.",
+"On a l'impression que le projet avance peu par rapport à ses objectifs.",
+"Les objectifs que nous nous sommes fixés semblent irréalistes.",
+"Même si nous ne sommes pas sûrs des objectifs et des enjeux du projet, nous sommes enthousiastes et fiers de faire partie de l'équipe.",
+"Nous partageons souvent nos problèmes personnels entre nous.",
+"Il y a beaucoup de résistance face aux tâches à accomplir et aux démarches d'amélioration.",
+"Nous abattons beaucoup de travail."];
+const S=[
+{k:"F",n:"Forming",fr:"Formation",c:"#2B59C3",it:[1,5,10,15,18,21,27,29],cl:"Poli, prudent, en retenue.",wh:"Les membres font connaissance et se testent. Les objectifs, les rôles et les règles sont encore flous, et l'équipe attend beaucoup du leader.",mg:"Structurer : clarifier l'objectif, les rôles et les règles du jeu, et faire en sorte que chacun se présente.",nx:"Oser exprimer les premiers désaccords et clarifier qui fait quoi."},
+{k:"S",n:"Storming",fr:"Tumulte",c:"#FF6B57",it:[2,7,9,16,20,23,28,31],cl:"Tendu, conflictuel, parfois bloqué.",wh:"Les désaccords apparaissent : sur les objectifs, les méthodes, le leadership. Certains résistent, d'autres se mettent en retrait, et l'équipe a l'impression de piétiner.",mg:"Arbitrer : faire émerger les désaccords plutôt que les étouffer, les ramener aux idées et non aux personnes, et rappeler l'objectif commun.",nx:"Se mettre d'accord sur des règles de fonctionnement explicites. Ce stade est normal : ce qui compte, c'est d'en sortir."},
+{k:"N",n:"Norming",fr:"Normalisation",c:"#FFC23D",it:[4,6,11,13,19,24,25,30],cl:"Apaisé, coopératif, solidaire.",wh:"Les rôles et les règles se clarifient. La confiance et la cohésion s'installent, les membres s'acceptent et se donnent du feedback.",mg:"Faciliter : co-construire les règles et les modes de fonctionnement, encourager le feedback.",nx:"Viser la performance, partager davantage le leadership et garder le débat vivant : l'harmonie peut tourner à l'évitement du conflit."},
+{k:"P",n:"Performing",fr:"Performance",c:"#18C29C",it:[3,8,12,14,17,22,26,32],cl:"Soudé, efficace, flexible.",wh:"L'équipe est autonome et efficace. Le leadership est partagé, chacun connaît les forces et les limites des autres, et les problèmes se règlent sans drame.",mg:"Déléguer : se mettre en retrait, soutenir, développer les personnes et reconnaître le travail accompli.",nx:"Rester vigilant : un nouvel arrivant ou un changement important peut faire revenir l'équipe au début du cycle."}];
+const L=[["Presque jamais",1],["Rarement",2],["Parfois",3],["Souvent",4],["Presque toujours",5]];
+const KEY="tuckman-auto-v1";
+let st={a:Array(32).fill(0),done:false};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.a&&x.a.length===32)st=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const app=document.getElementById("app");
+function quiz(){
+  const n=st.a.filter(Boolean).length;
+  app.innerHTML=`<div class="head"><div class="cnt">${n} <small>/ 32 réponses</small></div><div class="meter"><i style="width:${n/32*100}%"></i></div></div>
+  <p class="hint">Répondez selon ce que vit réellement votre équipe aujourd'hui, pas selon ce que vous aimeriez.</p>
+  ${Q.map((t,i)=>`<div class="q"><p><b>${i+1}.</b>${t}</p><div class="opts" role="group" aria-label="Affirmation ${i+1}">${L.map(([l,v])=>`<button type="button" data-i="${i}" data-v="${v}" aria-pressed="${st.a[i]===v}">${l}</button>`).join("")}</div></div>`).join("")}
+  <div class="nav"><span class="msg">${n<32?`Encore ${32-n} affirmation${32-n>1?"s":""} sans réponse.`:"Toutes les affirmations ont une réponse."}</span><button class="btn pri" id="go" type="button" ${n<32?"disabled":""}>Voir le résultat</button></div>`;
+}
+function diag(sc){
+  const idx=[0,1,2,3].sort((a,b)=>sc[b]-sc[a]||b-a);
+  const [a,b,c]=idx;
+  if(sc[a]-sc[c]<=3)return{cur:a,flou:true,txt:"Vos scores sont très proches les uns des autres. Soit la perception du fonctionnement de l'équipe est floue, soit ses performances varient beaucoup, soit elle traverse un Storming instable, fait de hauts et de bas."};
+  if(sc[a]-sc[b]<=3){
+    const pr=[a,b].sort().join("");
+    if(pr==="01")return{cur:1,txt:"Vos scores Forming et Storming sont tous deux élevés : votre équipe est en Storming."};
+    if(pr==="23")return{cur:3,txt:"Vos scores Norming et Performing sont tous deux élevés : votre équipe est en Performing."};
+    if(Math.abs(a-b)===1)return{cur:a,txt:`Vos scores ${S[a].n} et ${S[b].n} sont proches : votre équipe est probablement en transition entre ces deux stades.`};
+    return{cur:a,txt:`Votre score ${S[a].n} est le plus élevé, mais ${S[b].n} le suit de près : l'équipe présente des signaux contradictoires, qui méritent d'en discuter ensemble.`};
+  }
+  return{cur:a,txt:sc[a]>=32?`Avec ${sc[a]} points sur 40, l'indication est nette.`:`C'est votre score le plus élevé (${sc[a]} sur 40), sans être très marqué.`};
+}
+function res(){
+  const sc=S.map(s=>s.it.reduce((t,i)=>t+st.a[i-1],0));
+  const d=diag(sc),s=S[d.cur];
+  const low=[0,1,2,3].filter(i=>sc[i]<=16);
+  app.innerHTML=`<p class="step">Votre résultat</p><h2>${d.flou?"Un profil difficile à lire":`Votre équipe est en ${s.n}`}</h2>
+  <p>${d.txt}</p>
+  <div class="track">${S.map((x,i)=>`<div class="col ${!d.flou&&i===d.cur?"cur":""}" style="--c:${x.c}"><div class="val">${sc[i]}</div><div class="tube"><i style="height:${(sc[i]-8)/32*100}%"></i></div><div class="nm">${x.n}</div><div class="fr">${x.fr}</div></div>`).join("")}
+  <div class="col na"><div class="val">—</div><div class="tube"></div><div class="nm">Adjourning</div><div class="fr">Dissolution</div></div></div>
+  <p class="axis">Chaque score va de 8 à 40. L'Adjourning, la séparation de l'équipe une fois la tâche terminée, n'est pas mesuré.</p>
+  ${d.flou?"":`<div class="stage"><span class="pill" style="background:${s.c};${d.cur===0?"color:#fff":""}">Stade ${d.cur+1} sur 5 · ${s.fr}</span><h3>${s.n}</h3>
+  <p><b>Le climat :</b> ${s.cl}</p><p>${s.wh}</p>
+  <div class="grid2"><div class="box"><b>Le rôle du manager</b>${s.mg}</div><div class="box"><b>${d.cur===3?"Pour durer":"Pour passer au stade suivant"}</b>${s.nx}</div></div></div>`}
+  ${low.length?`<p class="extra"><b>Ce que votre équipe ne vit pas :</b> ${low.map(i=>`${S[i].n} (${sc[i]})`).join(", ")}. Un score de 16 ou moins indique que l'équipe ne fonctionne pas sur ce mode.</p>`:""}
+  <h2>Les cinq stades en un coup d'œil</h2>
+  <div class="tw"><table class="rec"><thead><tr><th>Stade</th><th>Ce qui se passe</th><th>Le rôle du manager</th><th>Votre score</th></tr></thead><tbody>
+  ${S.map((x,i)=>`<tr class="${!d.flou&&i===d.cur?"me":""}"><td><b>${i+1} · ${x.n}</b><br>${x.fr}</td><td>${x.cl} ${x.wh}</td><td>${x.mg}</td><td class="num">${sc[i]}/40</td></tr>`).join("")}
+  <tr><td><b>5 · Adjourning</b><br>Dissolution</td><td>La tâche est terminée et l'équipe se sépare, entre satisfaction et nostalgie.</td><td>Reconnaître : célébrer, tirer les enseignements, remercier chacun.</td><td class="num">—</td></tr>
+  </tbody></table></div>
+  <div class="nav"><button class="btn sec" id="back" type="button">Revoir mes réponses</button><button class="btn pri" id="reset" type="button">Recommencer</button></div>
+  <p class="note">D'après le modèle de développement des équipes de Bruce Tuckman (1965 ; Tuckman et Jensen, 1977) et le questionnaire de Don Clark.</p>`;
+}
+function draw(){st.done?res():quiz();save()}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.i){const i=+b.dataset.i;st.a[i]=+b.dataset.v;const y=window.scrollY;draw();window.scrollTo({top:y});const nb=app.querySelector(`button[data-i="${i}"][data-v="${b.dataset.v}"]`);if(nb)nb.focus({preventScroll:true});return}
+  if(b.id==="go"){st.done=true;draw();window.scrollTo({top:0})}
+  if(b.id==="back"){st.done=false;draw();window.scrollTo({top:0})}
+  if(b.id==="reset"){st={a:Array(32).fill(0),done:false};draw();window.scrollTo({top:0})}
+});
+draw();
+}
+</script>
+</body>
+</html>
